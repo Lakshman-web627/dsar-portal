@@ -27,7 +27,8 @@ export const useAuthStore = defineStore('auth', () => {
         localStorage.setItem('auth', JSON.stringify({
           username: user,
           password: pass,
-          token: token
+          token: token,
+          role: response.data.roles[0]
         }))
         return true
       }
@@ -52,7 +53,7 @@ export const useAuthStore = defineStore('auth', () => {
       const data = JSON.parse(saved)
       username.value = data.username
       password.value = data.password
-      userRole.value = data.roles?.[0] || 'CUSTOMER'
+      userRole.value = data.role || 'CUSTOMER'
       isAuthenticated.value = true
       axios.defaults.headers.common['Authorization'] = data.token
     }
